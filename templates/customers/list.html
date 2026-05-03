@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Customers - PetStore Pro{% endblock %}
+{% block page_title %}Customers{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">All Customers ({{ customers.count }})</h5>
+    <a href="{% url 'customer_add' %}" class="btn btn-success">
+        <i class="bi bi-person-plus me-1"></i>Add Customer
+    </a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead><tr>
+                <th class="ps-3">#</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Joined</th>
+                <th>Actions</th>
+            </tr></thead>
+            <tbody>
+            {% for customer in customers %}
+            <tr>
+                <td class="ps-3">{{ customer.id }}</td>
+                <td class="fw-medium">{{ customer.full_name }}</td>
+                <td>{{ customer.email }}</td>
+                <td>{{ customer.phone }}</td>
+                <td>{{ customer.address|truncatechars:40 }}</td>
+                <td>{{ customer.created_at|date:"d M Y" }}</td>
+                <td>
+                    <a href="{% url 'customer_edit' customer.id %}" class="btn btn-warning btn-action me-1">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <a href="{% url 'customer_delete' customer.id %}" class="btn btn-danger btn-action"
+                       onclick="return confirm('Delete {{ customer.full_name }}?')">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7" class="text-center py-4 text-muted">No customers yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

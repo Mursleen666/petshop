@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Pets - PetStore Pro{% endblock %}
+{% block page_title %}Pets{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">All Pets ({{ pets.count }})</h5>
+    <a href="{% url 'pet_add' %}" class="btn btn-success">
+        <i class="bi bi-plus-lg me-1"></i>Add Pet
+    </a>
+</div>
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead><tr>
+                <th class="ps-3">#</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Breed</th>
+                <th>Age</th>
+                <th>Price (PKR)</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr></thead>
+            <tbody>
+            {% for pet in pets %}
+            <tr>
+                <td class="ps-3">{{ pet.id }}</td>
+                <td class="fw-medium">{{ pet.name }}</td>
+                <td>{{ pet.get_pet_type_display }}</td>
+                <td>{{ pet.breed|default:"-" }}</td>
+                <td>{{ pet.age_months }}m</td>
+                <td>{{ pet.price }}</td>
+                <td>{{ pet.stock }}</td>
+                <td>
+                    {% if pet.is_available %}
+                        <span class="badge bg-success">Available</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Unavailable</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'pet_edit' pet.id %}" class="btn btn-warning btn-action me-1">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <a href="{% url 'pet_delete' pet.id %}" class="btn btn-danger btn-action"
+                       onclick="return confirm('Delete {{ pet.name }}?')">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="9" class="text-center py-4 text-muted">No pets added yet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

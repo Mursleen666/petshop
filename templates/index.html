@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - PetStore Pro{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Stats Row -->
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center"
+                     style="width:50px;height:50px;background:#d4edda;">
+                    <i class="bi bi-heart-pulse fs-4 text-success"></i>
+                </div>
+                <div>
+                    <div class="fs-2 fw-bold">{{ total_pets }}</div>
+                    <div class="text-muted small">Available Pets</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center"
+                     style="width:50px;height:50px;background:#cff4fc;">
+                    <i class="bi bi-box-seam fs-4 text-info"></i>
+                </div>
+                <div>
+                    <div class="fs-2 fw-bold">{{ total_products }}</div>
+                    <div class="text-muted small">Products</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center"
+                     style="width:50px;height:50px;background:#fff3cd;">
+                    <i class="bi bi-people fs-4 text-warning"></i>
+                </div>
+                <div>
+                    <div class="fs-2 fw-bold">{{ total_customers }}</div>
+                    <div class="text-muted small">Customers</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center"
+                     style="width:50px;height:50px;background:#f8d7da;">
+                    <i class="bi bi-cart3 fs-4 text-danger"></i>
+                </div>
+                <div>
+                    <div class="fs-2 fw-bold">{{ total_orders }}</div>
+                    <div class="text-muted small">Total Orders</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <!-- Recent Orders -->
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <span class="fw-semibold">Recent Orders</span>
+                <a href="{% url 'order_list' %}" class="btn btn-sm btn-outline-success">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead><tr>
+                        <th class="ps-3">Order #</th><th>Customer</th><th>Status</th><th>Amount</th>
+                    </tr></thead>
+                    <tbody>
+                    {% for order in recent_orders %}
+                    <tr>
+                        <td class="ps-3"><a href="{% url 'order_detail' order.id %}">#{{ order.id }}</a></td>
+                        <td>{{ order.customer.full_name }}</td>
+                        <td><span class="badge badge-{{ order.status }} rounded-pill px-2">{{ order.get_status_display }}</span></td>
+                        <td>PKR {{ order.total_amount }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4" class="text-center py-3 text-muted">No orders yet.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Pets -->
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <span class="fw-semibold">Available Pets</span>
+                <a href="{% url 'pet_list' %}" class="btn btn-sm btn-outline-success">View All</a>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                {% for pet in available_pets %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="fw-medium">{{ pet.name }}</span>
+                        <span class="text-muted small ms-2">{{ pet.get_pet_type_display }}</span>
+                        {% if pet.breed %}<span class="text-muted small"> · {{ pet.breed }}</span>{% endif %}
+                    </div>
+                    <span class="badge bg-success rounded-pill">PKR {{ pet.price }}</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-center text-muted py-3">No pets listed yet.</li>
+                {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
